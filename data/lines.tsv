@@ -223,9 +223,6 @@ cow.kokiri_forest.cow_links_house	0	KokiriForest	KokiriForest	cow	other	at @Koki
 gossip.kokiri_forest.gossip_stone	0	KokiriForest	KokiriForest	gossip	other	at @KokiriForest_Adult:Obj_GossipStone_A_01:4/at @KokiriForest_Child:Obj_GossipStone_A_01:3		
 gossip.kokiri_forest.gossip_stone_2	0	KokiriForest	KokiriForest	gossip	other	at @KokiriForest_Adult:Obj_GossipStone_A_01:3/at @KokiriForest_Child:Obj_GossipStone_A_01:2		
 gossip.kokiri_forest.gossip_stone_3	0	KokiriForest	KokiriForest	gossip	other	at @KokiriForest_Adult:Obj_GossipStone_A_01:1/at @KokiriForest_Child:Obj_GossipStone_A_01:1		
-scrub.kokiri_forest.business_scrub	0	KokiriForest	KokiriForest	scrub	item	bool LostWood_Enemy_Scrub_Business_DekuStickPouch_01 0/at @KokiriForest_Adult:Enemy_Scrub_Business		
-gossip.kokiri_forest.gossip_stone_4	0	KokiriForest	KokiriForest	gossip	other	at @KokiriForest_Adult:Obj_GossipStone_A_01:2/at @KokiriForest_Child:Obj_GossipStone_A_01:4		
-scrub.kokiri_forest.business_scrub_2	0	KokiriForest	KokiriForest	scrub	item	bool LostWood_Enemy_Scrub_Business_DekuStickPouch_01 0/at @KokiriForest_Child:Enemy_Scrub_Business		
 prize.kokiri_forest.fairy_ocarina	0	KokiriForest	KokiriForest	prize	item	bool IsGet.Item_Ocarina_Fairy 0		
 gift.kokiri_forest.fairy_ocarina	0	KokiriForest	KokiriForest	gift	item	count 1 line prize.kokiri_forest.fairy_ocarina/at @KokiriForest_Child:Npc_Kokiri_Saria_Child_OcarinaHolder	bool HavePlayedEvent.Dm_Deku_BossOut 0	
 warp.lake_hylia.warp_pad_serenade_of_water	0	LakeHylia	LakeHylia	warp	other	at @HyruleField_Adult:Obj_LakeHrl_WarpPoint_A_01/at @HyruleField_Child:Obj_LakeHrl_WarpPoint_A_01		
@@ -315,3 +312,6 @@ scrub.lost_wood.business_scrub_3	1	LostWood	LostWood	scrub	item	bool Lostwood_En
 scrub.lost_wood.business_scrub_4	1	LostWood	LostWood	scrub	item	at @LostWood_Adult:Enemy_Scrub_Business:3		
 scrub.lost_wood.business_scrub_5	1	LostWood	LostWood	scrub	item	at @LostWood_Child:Enemy_Scrub_Business:1		
 scrub.lost_wood.business_scrub_6	1	LostWood	LostWood	scrub	item	bool Lostwood_Enemy_Scrub_Business_DekuNutsPouch_01 0/at @LostWood_Child:Enemy_Scrub_Business:3		
+scrub.lost_wood.business_scrub_7	1	LostWood	LostWood	scrub	item	bool LostWood_Enemy_Scrub_Business_DekuStickPouch_01 0/at @LostWood_Adult:Enemy_Scrub_Business:2		
+scrub.lost_wood.business_scrub_8	1	LostWood	LostWood	scrub	item	bool LostWood_Enemy_Scrub_Business_DekuStickPouch_01 0/at @LostWood_Child:Enemy_Scrub_Business:4		
+gossip.lost_wood.gossip_stone	1	LostWood	LostWood	gossip	other	at @LostWood_Adult:Obj_GossipStone_A_01/at @LostWood_Child:Obj_GossipStone_A_01		

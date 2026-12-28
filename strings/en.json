@@ -83,7 +83,7 @@
       "fish": "Fish"
     },
     "where": {
-      "kokiriBridge": "In the nook by the bridge to Hyrule Field, reached from the Lost Woods (past this map's edge)"
+      "kokiriBridge": "In the nook by the bridge to Hyrule Field"
     },
     "thing": {
       "scrub": "Business Scrub",
@@ -2308,12 +2308,6 @@
           "n": "Business Scrub"
         }
       },
-      "kokiri_forest": {
-        "business_scrub": {
-          "n": "Business Scrub",
-          "h": "Sells: Deku Stick upgrade."
-        }
-      },
       "lost_wood": {
         "business_scrub": {
           "n": "Business Scrub",
@@ -2329,6 +2323,10 @@
         "business_scrub_4": {
           "n": "Business Scrub",
           "h": "Sells: Arrows, Small Magic Jar."
+        },
+        "business_scrub_7": {
+          "n": "Business Scrub",
+          "h": "Sells: Deku Stick upgrade."
         }
       },
       "shadow_temple": {
@@ -2579,8 +2577,10 @@
         "gossip_stone_3": {
           "n": "Gossip Stone",
           "h": "Play the ocarina here for a Fairy Spirit."
-        },
-        "gossip_stone_4": {
+        }
+      },
+      "lost_wood": {
+        "gossip_stone": {
           "n": "Gossip Stone",
           "h": "Play the ocarina here for a Fairy Spirit."
         }

@@ -136,16 +136,11 @@ export class Landings {
       for (const p of m.places)
         this.#land(m, p);
     }
-    for (const map of m.extras.marks ?? []) {
-      const p = m.places.find((q) => q.map === map);
-      if (p && this.areas.pages.has(map) && !this.#of(map, null).chests.some((l) => l.made === m))
-        this.#of(map, null).chests.push({ made: m, at: p.at, map, id: p.id });
-    }
   }
 
   #land(m: Made, p: Placed) {
-    const areas = this.areas, level = areas.pages.get(p.map), by = m.extras.by;
-    if (!level)
+    const areas = this.areas, level = areas.pages.get(p.map), { by, area } = m.extras;
+    if (!level || (area && area !== areaOf(p.map)))
       return;
     if (isDungeon(level)) {
       if (m.row.kind !== "chest")
@@ -155,13 +150,13 @@ export class Landings {
     }
     if (m.row.kind === "chest") {
       const page = areas.pageOf(p.map, p.at);
-      if (!areas.far(page, p.at))
+      if (area || !areas.far(page, p.at))
         this.#of(page, null).chests.push({ made: m, at: p.at, map: p.map, id: p.id });
       return;
     }
     const page = m.extras.ownPage ? p.map : areas.pageOf(p.map, p.at);
     const t = by ? handSpot(p.at, by) : areas.drawnAt(p.map, page, p.at, m.row.kind);
-    if (!areas.far(page, t))
+    if (area || !areas.far(page, t))
       this.#of(page, null).things.push({ made: m, at: t, map: p.map, id: p.id });
   }
 

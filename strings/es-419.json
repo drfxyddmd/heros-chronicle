@@ -89,7 +89,7 @@
       "fish": "Peces"
     },
     "where": {
-      "kokiriBridge": "En el hueco junto al puente hacia la Llanura de Hyrule, al que se llega desde el Bosque Perdido (más allá del borde de este mapa)"
+      "kokiriBridge": "En el hueco junto al puente hacia la Llanura de Hyrule"
     },
     "thing": {
       "scrub": "Matorral mercader",
@@ -2314,12 +2314,6 @@
           "n": "Matorral mercader"
         }
       },
-      "kokiri_forest": {
-        "business_scrub": {
-          "n": "Matorral mercader",
-          "h": "Vende: mejora de palos deku."
-        }
-      },
       "lost_wood": {
         "business_scrub": {
           "n": "Matorral mercader",
@@ -2335,6 +2329,10 @@
         "business_scrub_4": {
           "n": "Matorral mercader",
           "h": "Vende: flechas, frasco mágico."
+        },
+        "business_scrub_7": {
+          "n": "Matorral mercader",
+          "h": "Vende: mejora de palos deku."
         }
       },
       "shadow_temple": {
@@ -2585,8 +2583,10 @@
         "gossip_stone_3": {
           "n": "Piedra chismosa",
           "h": "Toca la ocarina aquí para invocar un espíritu de hada."
-        },
-        "gossip_stone_4": {
+        }
+      },
+      "lost_wood": {
+        "gossip_stone": {
           "n": "Piedra chismosa",
           "h": "Toca la ocarina aquí para invocar un espíritu de hada."
         }

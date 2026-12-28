@@ -21,7 +21,7 @@ type Sold = { item: string; fewest?: 1; or?: { item: string; flags: string[]; al
 export type ShopVersion = { pages: string[]; when?: string; not?: boolean; keeper?: string; stock?: string[] };
 export type RowExtras = {
   age?: number; night?: 1; cat?: Cat; where?: string; grave?: 1; talk?: string; usable?: string; song?: number;
-  by?: Spot; drawn?: Spot; ownPage?: 1; found?: string; marks?: string[]; inside?: Record<string, string[]>;
+  by?: Spot; drawn?: Spot; ownPage?: 1; found?: string; area?: string; inside?: Record<string, string[]>;
   scrubs?: { row: string; pages?: string[] }[]; bottle?: { flags: string[]; ref: string }; sells?: Sold[];
   shop?: ShopVersion[];
 };

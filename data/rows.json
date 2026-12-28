@@ -1013,9 +1013,7 @@
   "chest.lost_wood.bridge_chest": {
    "age": 2,
    "where": "kokiriBridge",
-   "marks": [
-    "LostWood_Adult"
-   ]
+   "area": "LostWood"
   },
   "chest.kokiri_forest.midos_chest_bottom_left": {
    "age": 1
@@ -1942,21 +1940,8 @@
   "gossip.kokiri_forest.gossip_stone_3": {
    "age": 3
   },
-  "scrub.kokiri_forest.business_scrub": {
-   "age": 1,
-   "where": "kokiriBridge",
-   "talk": "HavePlayedEvent.Enemy_Scrub_Business_DekuStickPouch_01"
-  },
-  "gossip.kokiri_forest.gossip_stone_4": {
-   "age": 3,
-   "where": "kokiriBridge"
-  },
   "bean.kokiri_forest.magic_bean_planted_kokiri_forest_behind_the_shop": {
    "age": 1
-  },
-  "scrub.kokiri_forest.business_scrub_2": {
-   "where": "kokiriBridge",
-   "talk": "HavePlayedEvent.Enemy_Scrub_Business_DekuStickPouch_01"
   },
   "gift.kokiri_forest.fairy_ocarina": {
    "age": 1
@@ -2014,7 +1999,8 @@
    "age": 1
   },
   "bean.lost_wood.magic_bean_planted_lost_woods_bridge": {
-   "age": 1
+   "age": 1,
+   "area": "LostWood"
   },
   "gift.lost_wood.odd_mushroom": {
    "age": 2
@@ -2290,6 +2276,22 @@
   },
   "scrub.lost_wood.business_scrub_6": {
    "talk": "HavePlayedEvent.Enemy_Scrub_Business_DekuNutsPouch_01"
+  },
+  "scrub.lost_wood.business_scrub_7": {
+   "age": 1,
+   "where": "kokiriBridge",
+   "area": "LostWood",
+   "talk": "HavePlayedEvent.Enemy_Scrub_Business_DekuStickPouch_01"
+  },
+  "scrub.lost_wood.business_scrub_8": {
+   "where": "kokiriBridge",
+   "area": "LostWood",
+   "talk": "HavePlayedEvent.Enemy_Scrub_Business_DekuStickPouch_01"
+  },
+  "gossip.lost_wood.gossip_stone": {
+   "age": 3,
+   "where": "kokiriBridge",
+   "area": "LostWood"
   },
   "chest.graveyard.dampes_race_red_rupee_record_beaten": {
    "age": 2
