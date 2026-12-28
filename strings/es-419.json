@@ -1713,7 +1713,12 @@
       },
       "goron_city": {
         "goron_city_grotto_chest_2": {
-          "n": "Cofre - rupia púrpura"
+          "n": "Cofre - rupia púrpura",
+          "h": "Corta los carteles en el orden 3, 5, 1."
+        },
+        "goron_city_grotto_chest_1": {
+          "n": "Cofre - rupia verde",
+          "h": "Corta los carteles en cualquier otro orden. Cuando salga un cofre, sal de Ciudad Goron y vuelve por el otro."
         },
         "maze_left_chest": {
           "n": "Cofre - rupia roja"

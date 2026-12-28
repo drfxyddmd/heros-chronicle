@@ -3,7 +3,7 @@ import { details } from "longshot/progress";
 import { start as startWorker } from "longshot/worker";
 import { inPlay } from "../paused.ts";
 import { catalogueLines } from "../status.ts";
-import { asValue, type Built, type CatalogueRow, type FromBuilder, ROW_KINDS, type Stage,
+import { asValue, type Built, type CatalogueRow, type FromBuilder, type Stage,
   type ToBuilder } from "./messages.ts";
 import type { Line, Page, Row } from "./model.ts";
 import { inStepsOf, turnAlone, until } from "./steps.ts";
@@ -34,11 +34,9 @@ async function catalogueRows(): Promise<CatalogueRow[]> {
   await turnAlone();
   const tests = await details();
   await turnAlone();
-  return lines.flatMap((line, i) => {
-    if (!Object.hasOwn(ROW_KINDS, line.kind))
-      return [];
+  return lines.map((line, i) => {
     const heartFlag = line.kind === "heart" ? ONE_FLAG.exec(tests[i]?.test ?? "")?.[1] : undefined;
-    return [{ id: line.id, kind: line.kind, placements: line.placements, ...(heartFlag ? { heartFlag } : {}) }];
+    return { id: line.id, kind: line.kind, placements: line.placements, ...(heartFlag ? { heartFlag } : {}) };
   });
 }
 

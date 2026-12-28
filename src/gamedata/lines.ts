@@ -89,6 +89,15 @@ export function parseTest(text: string): Test | undefined {
   return either(text.split("/").map(alternative));
 }
 
+export function withKnownLines(test: Test, known: ReadonlySet<string>): Test {
+  if ("any" in test)
+    return { any: test.any.map((t) => withKnownLines(t, known)) };
+  if (!("count" in test))
+    return test;
+  const of = test.of.filter((t) => !("line" in t) || known.has(t.line));
+  return of.length ? { count: Math.min(test.count, of.length), of } : test;
+}
+
 export function parseNeeds(text: string): Test | undefined {
   return text ? either(text.split("|").map((path) => every(path.split(";").map((req) =>
     either(req.split("/").map(simple)))))) : undefined;

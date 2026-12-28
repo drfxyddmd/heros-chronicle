@@ -4,7 +4,8 @@ import { cached } from "../cached.ts";
 import { debug, warn, whenRefused } from "../log.ts";
 import { Labels } from "./labels.ts";
 import { layOut } from "./layout.ts";
-import { type OwnLine, ownLines, parseNeeds, parseTest, prizesOf, references, withReferences } from "./lines.ts";
+import { type OwnLine, ownLines, parseNeeds, parseTest, prizesOf, references, withKnownLines, withReferences }
+  from "./lines.ts";
 import { type Entry, floorHeights, isDungeon, minFloor } from "./mapparam.ts";
 import { type Built, type CatalogueRow, type FromBuilder, ROW_KINDS, type Stage, type ToBuilder } from "./messages.ts";
 import type { Line, Model, Page, Row, Stock, Version } from "./model.ts";
@@ -105,7 +106,7 @@ class Resolver {
   readonly placed = new Map<string, Placed[]>();
   readonly lost = new Set<string>();
 
-  constructor(readonly reads: Placements) {}
+  constructor(readonly reads: Placements, readonly known: ReadonlySet<string>) {}
 
   line(own: OwnLine) {
     const places: Placed[] = [];
@@ -119,7 +120,8 @@ class Resolver {
         places.push(p);
       return word === "poe" ? `${p.params[GAME.fenceId] ?? NO_PLACEMENT}` : p.id;
     });
-    this.lines[own.id] = { ...(own.test ? { test: parseTest(test) } : {}),
+    const parsed = parseTest(test);
+    this.lines[own.id] = { ...(parsed ? { test: withKnownLines(parsed, this.known) } : {}),
       ...(own.needs ? { needs: parseNeeds(own.needs) } : {}) };
     this.placed.set(own.id, places);
   }
@@ -300,8 +302,10 @@ function addPageFacts(key: string, page: Page, entry: Entry, dungeons: ReadonlyM
     page.dungeonMap = dungeonMap;
 }
 
-export async function built(catalogue: readonly CatalogueRow[], ask: Ask, progress: Progress): Promise<Built> {
+export async function built(listed: readonly CatalogueRow[], ask: Ask, progress: Progress): Promise<Built> {
   const problems = new Problems(), own = ownLines(textSync(LINES));
+  const known = new Set([...listed, ...own].map((line) => line.id));
+  const catalogue = listed.filter((line) => Object.hasOwn(ROW_KINDS, line.kind));
   const { pages, scales, dungeons } = await readPages(problems, progress);
   if (!pages.size)
     throw new Error("the game's map pages can't be read: no map data");
@@ -309,7 +313,7 @@ export async function built(catalogue: readonly CatalogueRow[], ask: Ask, progre
   wantedReads(reads, own, catalogue, pages);
   const report = reporter("reads", progress);
   await reads.read((map, e) => problems.refused(`the placements of ${map}`)(e), () => report(reads.progress));
-  const resolver = new Resolver(reads);
+  const resolver = new Resolver(reads, known);
   own.forEach((line) => resolver.line(line));
   if (resolver.lost.size)
     warn(`the game's maps lack places ${resolver.lost.size} lines name: ${[...resolver.lost].join(", ")}`);
